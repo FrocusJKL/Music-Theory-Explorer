@@ -1,5 +1,10 @@
 # Delivery phases
 
+## Scope guardrail
+
+This is a standalone, music-only product. Phases and future work must not introduce a multi-app
+suite, cross-product platform code or non-music features.
+
 ## Phase 1 — Foundations
 
 Application shell, design tokens, themes, bilingual strings, nomenclature preference, lazy routes,

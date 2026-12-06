@@ -1,5 +1,18 @@
 # Architecture decisions
 
+## Single-product boundary
+
+This repository is one standalone product: a music theory explorer. It is not a suite, a platform
+or a shared frontend for other applications.
+
+- `core`, `shared` and `features` are internal layering boundaries of this app, not packages meant
+  to be consumed by other products.
+- Do not introduce cross-app abstractions, shared design-system packages or platform services for
+  hypothetical future applications.
+- Every feature must serve music theory or music practice. Non-music domains are out of scope.
+- The only planned feature areas are music-focused: chord and scale exploration, piano, ear and
+  interval training, progression building, guitar fretboard and quizzes.
+
 ## Dependency direction
 
 ```text
@@ -10,6 +23,8 @@ core     -> no Angular feature or layout code
 
 The `core/music` directory is framework-independent domain code. It owns musical models and pure
 calculations. Components only format and present values supplied by stores or services.
+
+`shared` means shared inside this application. It is not a cross-product library.
 
 ## State
 
