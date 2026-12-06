@@ -13,50 +13,126 @@
   <div class="learning-grid">
     <section class="panel quiz-card">
       <header class="quiz-card__header">
-        <div>
-          <div class="quiz-card__title-row">
-            <h2>{{ t().learning.previewTitle }}</h2>
-            <app-badge tone="accent">{{ t().learning.previewBadge }}</app-badge>
-          </div>
-          <p>{{ t().learning.previewBody }}</p>
+        <div class="quiz-card__title-row">
+          <h2>{{ t().learning.previewTitle }}</h2>
+          <app-badge tone="accent">{{ t().learning.previewBadge }}</app-badge>
         </div>
+        <span class="round-pill">{{ t().learning.round }} {{ learning.round() }}</span>
       </header>
 
       <div class="question">
         <span class="eyebrow">{{ t().learning.sampleLabel }}</span>
-        <h3>{{ question() }}</h3>
+        <h3>{{ prompt() }}</h3>
 
-        <div class="options" role="list">
-          @for (option of options(); track option.label; let index = $index) {
-            <div
+        @if (learning.exercise().type === 'find-key') {
+          <div class="scale-preview" [attr.aria-label]="t().circle.notes">
+            @for (note of scaleNotes(); track $index; let index = $index) {
+              <app-note-pill
+                [label]="note"
+                [tone]="index === 0 ? 'tonic' : 'default'"
+                [degree]="(index + 1).toString()"
+              />
+            }
+          </div>
+        }
+
+        <div class="options" role="group" [attr.aria-label]="t().learning.optionsAria">
+          @for (option of learning.exercise().options; track option.id; let index = $index) {
+            <button
+              type="button"
               class="option"
-              [class.option--correct]="option.correct"
-              role="listitem"
-              [attr.aria-label]="option.label"
+              [class.option--correct]="learning.isSolved() && option.correct"
+              [class.option--incorrect]="isAttempted(option) && !option.correct"
+              [attr.aria-pressed]="learning.selectedOptionId() === option.id"
+              [disabled]="learning.isSolved() || (isAttempted(option) && !option.correct)"
+              (click)="learning.answer(option.id)"
             >
               <span class="option__letter" aria-hidden="true">{{ optionLetters[index] }}</span>
-              <span class="option__label">{{ option.label }}</span>
-              @if (option.correct) {
-                <span class="option__check">
-                  <app-icon name="check" [size]="14" />
-                  <span class="sr-only">{{ t().learning.sampleCorrect }}</span>
+              <span class="option__label">{{ optionLabel(option) }}</span>
+
+              @if (learning.isSolved() && option.correct) {
+                <span class="option__mark option__mark--correct">
+                  <app-icon name="check" [size]="15" />
+                </span>
+              } @else if (isAttempted(option) && !option.correct) {
+                <span class="option__mark option__mark--incorrect">
+                  <app-icon name="x" [size]="15" />
                 </span>
               }
-            </div>
+            </button>
           }
         </div>
 
-        <p class="explanation">
-          <app-icon name="sparkles" [size]="14" />
-          <span>{{ t().learning.explanation }}</span>
-        </p>
+        <div class="feedback">
+          <div class="feedback__status" role="status" aria-live="polite">
+            @if (learning.isSolved()) {
+              <p class="feedback__message feedback__message--correct">
+                <app-icon name="check" [size]="15" />
+                <span>
+                  <strong>{{ t().learning.correctFeedback }}</strong>
+                  {{ explanation() }}
+                </span>
+              </p>
+            } @else if (learning.hasWrongAttempt()) {
+              <p class="feedback__message feedback__message--retry">
+                <app-icon name="x" [size]="15" />
+                <span>{{ t().learning.retryFeedback }}</span>
+              </p>
+            } @else {
+              <p class="feedback__message">{{ t().learning.chooseAnswer }}</p>
+            }
+          </div>
+
+          @if (learning.isSolved()) {
+            <button type="button" appButton variant="primary" size="md" (click)="learning.next()">
+              {{ t().learning.nextQuestion }}
+              <app-icon name="arrow-right" [size]="15" />
+            </button>
+          }
+        </div>
       </div>
     </section>
 
-    <aside class="panel practice-card">
-      <div class="practice-card__heading">
+    <aside class="panel progress-card">
+      <div class="progress-card__heading">
+        <span class="eyebrow">{{ t().learning.progressEyebrow }}</span>
+        <h2>{{ t().learning.progressTitle }}</h2>
+      </div>
+
+      <dl class="stats">
+        <div class="stat">
+          <dt>{{ t().learning.points }}</dt>
+          <dd>{{ learning.points() }}</dd>
+        </div>
+        <div class="stat">
+          <dt>{{ t().learning.streak }}</dt>
+          <dd>{{ learning.streak() }}</dd>
+        </div>
+        <div class="stat">
+          <dt>{{ t().learning.bestStreak }}</dt>
+          <dd>{{ learning.bestStreak() }}</dd>
+        </div>
+        <div class="stat">
+          <dt>{{ t().learning.accuracy }}</dt>
+          <dd>{{ learning.accuracy() }}%</dd>
+        </div>
+      </dl>
+
+      <button
+        type="button"
+        appButton
+        variant="secondary"
+        size="md"
+        class="restart-button"
+        (click)="learning.restart()"
+      >
+        <app-icon name="rotate-ccw" [size]="14" />
+        {{ t().learning.restart }}
+      </button>
+
+      <div class="practice-heading">
         <span class="eyebrow">{{ t().learning.previewBadge }}</span>
-        <h2>{{ t().learning.practiceTitle }}</h2>
+        <h3>{{ t().learning.practiceTitle }}</h3>
       </div>
 
       <ul class="practice-list">
@@ -69,8 +145,6 @@
           </li>
         }
       </ul>
-
-      <p class="practice-card__footer">{{ t().learning.previewBody }}</p>
     </aside>
   </div>
 </div>

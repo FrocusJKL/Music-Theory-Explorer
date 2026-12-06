@@ -1,33 +1,27 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-import { naturalNote, NoteName } from '../../../../core/music/models/note-name';
+import { ExerciseOption } from '../../../../core/music/learning/exercise-generator';
+import { MusicalKey } from '../../../../core/music/models/key';
+import { buildMajorScale } from '../../../../core/music/theory/scale-theory';
 import { I18nService } from '../../../../core/services/i18n.service';
 import { NomenclatureService } from '../../../../core/services/nomenclature.service';
+import { NotePill } from '../../../../shared/music/note-pill/note-pill';
 import { Badge } from '../../../../shared/ui/badge/badge';
 import { ButtonDirective } from '../../../../shared/ui/button/button.directive';
 import { Icon, IconName } from '../../../../shared/ui/icon/icon';
 import { PageIntro } from '../../../../shared/ui/page-intro/page-intro';
-
-interface PracticeOption {
-  readonly label: string;
-  readonly correct: boolean;
-}
+import { LearningStore } from '../../state/learning.store';
 
 interface PracticeItem {
   readonly icon: IconName;
   readonly label: string;
 }
 
-const G_MAJOR = naturalNote('G');
-const E_MINOR = naturalNote('E');
-const B_MINOR = naturalNote('B');
-const D_MAJOR = naturalNote('D');
-const C_MAJOR = naturalNote('C');
-
 @Component({
   selector: 'app-learning-page',
-  imports: [RouterLink, Badge, ButtonDirective, Icon, PageIntro],
+  imports: [RouterLink, Badge, ButtonDirective, Icon, PageIntro, NotePill],
+  providers: [LearningStore],
   templateUrl: './learning-page.html',
   styleUrl: './learning-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -36,23 +30,60 @@ export class LearningPage {
   private readonly i18n = inject(I18nService);
   private readonly nomenclature = inject(NomenclatureService);
 
+  protected readonly learning = inject(LearningStore);
   protected readonly t = this.i18n.t;
   protected readonly optionLetters = ['A', 'B', 'C', 'D'] as const;
 
-  protected readonly question = computed(() => {
+  protected readonly prompt = computed(() => {
     const t = this.t();
-    return `${t.learning.questionPrefix} ${this.keyLabel(G_MAJOR, t.common.major)}${t.learning.questionSuffix}`;
+    const exercise = this.learning.exercise();
+    const subject = this.keyLabel(exercise.subject, t.common.major);
+
+    switch (exercise.type) {
+      case 'find-key':
+        return t.learning.exerciseFindPrompt;
+      case 'relative-minor':
+        return `${t.learning.exerciseRelativePrompt} ${subject}?`;
+      case 'dominant':
+        return `${t.learning.exerciseDominantPrompt} ${subject}?`;
+      case 'accidentals': {
+        const accidental = exercise.subject.signature.accidental;
+        const question =
+          accidental === 'sharp'
+            ? t.learning.exerciseAccidentalsSharpsPrompt
+            : accidental === 'flat'
+              ? t.learning.exerciseAccidentalsFlatsPrompt
+              : t.learning.exerciseAccidentalsNonePrompt;
+
+        return `${question} ${subject}?`;
+      }
+    }
   });
 
-  protected readonly options = computed<readonly PracticeOption[]>(() => {
-    const t = this.t();
+  protected readonly scaleNotes = computed(() =>
+    this.nomenclature.names(buildMajorScale(this.learning.exercise().subject).notes),
+  );
 
-    return [
-      { label: this.keyLabel(E_MINOR, t.common.minor), correct: true },
-      { label: this.keyLabel(B_MINOR, t.common.minor), correct: false },
-      { label: this.keyLabel(D_MAJOR, t.common.major), correct: false },
-      { label: this.keyLabel(C_MAJOR, t.common.major), correct: false },
-    ];
+  protected readonly explanation = computed(() => {
+    const t = this.t();
+    const exercise = this.learning.exercise();
+    const correct = exercise.options.find((option) => option.correct);
+
+    if (exercise.type === 'relative-minor' && correct?.kind === 'minor') {
+      return `${t.learning.explanationRelative} ${this.keyLabel(exercise.subject, t.common.major)} → ${this.keyLabel(correct.key, t.common.minor)}.`;
+    }
+
+    if (exercise.type === 'dominant' && correct?.kind === 'major') {
+      return `${t.learning.explanationDominant} ${this.keyLabel(correct.key, t.common.major)}.`;
+    }
+
+    if (exercise.type === 'accidentals') {
+      const notes = this.nomenclature.names(exercise.subject.signature.notes);
+      const detail = notes.length > 0 ? notes.join(' · ') : t.common.noAccidentals;
+      return `${t.learning.explanationAccidentals} ${detail}.`;
+    }
+
+    return `${t.learning.explanationFind} ${this.keyLabel(exercise.subject, t.common.major)}.`;
   });
 
   protected readonly practiceItems = computed<readonly PracticeItem[]>(() => {
@@ -66,7 +97,47 @@ export class LearningPage {
     ];
   });
 
-  private keyLabel(note: NoteName, quality: string): string {
-    return `${this.nomenclature.name(note)} ${quality}`;
+  protected optionLabel(option: ExerciseOption): string {
+    if (option.kind === 'major') {
+      return this.keyLabel(option.key, this.t().common.major);
+    }
+
+    if (option.kind === 'minor') {
+      return this.keyLabel(option.key, this.t().common.minor);
+    }
+
+    return this.countLabel(option.count);
+  }
+
+  protected isAttempted(option: ExerciseOption): boolean {
+    return this.learning.attemptedOptionIds().includes(option.id);
+  }
+
+  private countLabel(count: number): string {
+    const t = this.t();
+
+    if (count === 0) {
+      return t.common.noAccidentals;
+    }
+
+    const signature = this.learning.exercise().subject.signature;
+    const singular =
+      signature.accidental === 'flat'
+        ? t.common.flat
+        : signature.accidental === 'sharp'
+          ? t.common.sharp
+          : t.common.accidental;
+    const plural =
+      signature.accidental === 'flat'
+        ? t.common.flats
+        : signature.accidental === 'sharp'
+          ? t.common.sharps
+          : t.common.accidentals;
+
+    return `${count} ${count === 1 ? singular : plural}`;
+  }
+
+  private keyLabel(key: MusicalKey, quality: string): string {
+    return `${this.nomenclature.name(key.tonic)} ${quality}`;
   }
 }

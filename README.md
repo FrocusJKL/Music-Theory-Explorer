@@ -5,7 +5,7 @@ design system.
 
 ## Current milestone
 
-**Phase 5 — interactive piano**
+**Phase 6 — functional learning mode**
 
 - Angular 20 standalone application with strict TypeScript.
 - Lazy routes for Explore and Learn.
@@ -21,9 +21,13 @@ design system.
 - Invariant tests covering all twelve canonical circle keys and the F♯/D♭ enharmonic seam.
 - Interactive circle with keyboard navigation, relation highlighting and dynamic detail panel.
 - Two-octave piano with automatic scale highlighting and tonic emphasis.
+- Functional learning mode with four exercise types: find the key, relative minor, accidentals and
+  dominant.
+- Retry-based feedback, 10/5 point scoring, streak, persisted best streak and first-try accuracy.
+- Pure, deterministic exercise generator covered by seeded unit tests.
 
-The circle and learning screens are still preview-oriented. Interactive domain behaviour is wired
-into the UI in Phase 3.
+The interactive experience is complete end-to-end. Phase 7 focuses on accessibility auditing,
+end-to-end coverage, offline validation and delivery polish.
 
 ## Development
 

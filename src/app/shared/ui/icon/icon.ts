@@ -1,7 +1,16 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 export type IconName =
-  'sun' | 'moon' | 'arrow-right' | 'sparkles' | 'piano' | 'check' | 'book-open' | 'target';
+  | 'sun'
+  | 'moon'
+  | 'arrow-right'
+  | 'sparkles'
+  | 'piano'
+  | 'check'
+  | 'book-open'
+  | 'target'
+  | 'x'
+  | 'rotate-ccw';
 
 @Component({
   selector: 'app-icon',
@@ -51,6 +60,13 @@ export type IconName =
         @case ('target') {
           <circle cx="12" cy="12" r="8" />
           <circle cx="12" cy="12" r="3" />
+        }
+        @case ('x') {
+          <path d="M18 6 6 18M6 6l12 12" />
+        }
+        @case ('rotate-ccw') {
+          <path d="M3 3v5h5" />
+          <path d="M3.05 13A9 9 0 1 0 6 5.3L3 8" />
         }
       }
     </svg>
