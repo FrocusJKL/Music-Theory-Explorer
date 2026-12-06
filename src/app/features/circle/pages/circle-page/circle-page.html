@@ -17,8 +17,9 @@
         <app-badge tone="accent">{{ t().circle.previewBadge }}</app-badge>
       </header>
 
-      <app-circle-preview
-        [tonic]="tonic()"
+      <app-interactive-circle
+        [selectedIndex]="circle.selectedIndex()"
+        (selectedIndexChange)="circle.select($event)"
         [mode]="t().common.major"
         [signature]="signatureLabel()"
         [badge]="t().circle.previewBadge"
@@ -41,7 +42,7 @@
             <span>{{ t().common.major }}</span>
           </h2>
         </div>
-        <app-badge tone="info">{{ signatureShort }}</app-badge>
+        <app-badge tone="info">{{ signatureShort() }}</app-badge>
       </header>
 
       <div class="detail-section">
@@ -60,12 +61,19 @@
       <div class="detail-section">
         <h3>{{ t().circle.relations }}</h3>
         <div class="relation-list">
-          @for (relation of relations(); track relation.role) {
-            <div class="relation" [class]="'relation relation--' + relation.tone">
+          @for (relation of relations(); track relation.role; let relationIndex = $index) {
+            <button
+              type="button"
+              class="relation"
+              [class]="'relation relation--' + relation.tone"
+              [attr.aria-label]="relation.role + ': ' + relation.key"
+              (click)="selectRelation(relationIndex)"
+            >
               <span class="relation__dot" aria-hidden="true"></span>
               <span class="relation__role">{{ relation.role }}</span>
               <span class="relation__key">{{ relation.key }}</span>
-            </div>
+              <app-icon name="arrow-right" [size]="13" />
+            </button>
           }
         </div>
       </div>
@@ -74,12 +82,41 @@
         <div class="stat">
           <span class="stat__label">{{ t().circle.signature }}</span>
           <strong>{{ signatureLabel() }}</strong>
-          <span class="stat__meta">0♯ · 0♭</span>
+          <span class="stat__meta"
+            >{{ t().circle.signatureNotes }}: {{ signatureNotes().join(' · ') || '—' }}</span
+          >
         </div>
         <div class="stat">
           <span class="stat__label">{{ t().circle.scaleFormula }}</span>
-          <span class="stat__formula">{{ t().circle.formulaValue }}</span>
+          <span class="stat__formula">{{ circle.selectedScale().formula.join('-') }}</span>
           <span class="stat__meta">{{ t().circle.formulaLegend }}</span>
+        </div>
+      </div>
+
+      <div class="detail-section chords-section">
+        <h3>{{ t().circle.chords }}</h3>
+        <div class="chord-list">
+          @for (chord of chords(); track chord.degree) {
+            <div class="chord">
+              <span class="chord__numeral">{{ chord.numeral }}</span>
+              <span class="chord__name">{{ chord.name }}</span>
+              <span class="chord__quality">{{ chord.quality }}</span>
+              <span class="chord__notes">{{ chord.notes.join(' · ') }}</span>
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="detail-section progressions-section">
+        <h3>{{ t().circle.progressions }}</h3>
+        <div class="progression-list">
+          @for (progression of progressions(); track progression.id) {
+            <div class="progression">
+              <span class="progression__name">{{ progression.name }}</span>
+              <span class="progression__degrees">{{ progression.degrees.join('  ') }}</span>
+              <span class="progression__description">{{ progression.description }}</span>
+            </div>
+          }
         </div>
       </div>
 

@@ -5,7 +5,7 @@ design system.
 
 ## Current milestone
 
-**Phase 1 — foundations**
+**Phase 2 — music domain**
 
 - Angular 20 standalone application with strict TypeScript.
 - Lazy routes for Explore and Learn.
@@ -16,9 +16,12 @@ design system.
 - Silent `AudioEngine` port ready for a future Web Audio/MIDI adapter.
 - Custom accessible UI primitives, responsive layout and reduced-motion support.
 - ESLint, Prettier, Vitest and architecture-boundary rules.
+- Pure music domain for pitch classes, correctly spelled major scales, key signatures, diatonic
+  chords, key relationships, circle navigation and common progressions.
+- Invariant tests covering all twelve canonical circle keys and the F♯/D♭ enharmonic seam.
 
-The circle and learning screens are intentionally preview-oriented in this phase. Musical
-calculations and interactive domain behaviour are introduced in Phase 2.
+The circle and learning screens are still preview-oriented. Interactive domain behaviour is wired
+into the UI in Phase 3.
 
 ## Development
 
