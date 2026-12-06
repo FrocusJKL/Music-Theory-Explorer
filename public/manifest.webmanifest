@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "Circle of Fifths Explorer",
-  "short_name": "Circle of 5ths",
-  "description": "Explorador interactivo y bilingüe del círculo de quintas: tonalidades, escalas, acordes, piano y ejercicios.",
+  "name": "Music Studio",
+  "short_name": "Music Studio",
+  "description": "Estudio interactivo y bilingüe de teoría musical: círculo de quintas, tonalidades, escalas, acordes, piano y ejercicios.",
   "lang": "es",
   "dir": "ltr",
   "scope": "./",

@@ -17,15 +17,24 @@
         [routerLinkActiveOptions]="{ exact: true }"
         ariaCurrentWhenActive="page"
       >
-        {{ t().nav.explore }}
+        {{ t().nav.studio }}
       </a>
       <a
         class="site-nav__link"
-        routerLink="/learn"
+        routerLink="/circle-of-fifths"
+        routerLinkActive="is-active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        ariaCurrentWhenActive="page"
+      >
+        {{ t().nav.circle }}
+      </a>
+      <a
+        class="site-nav__link"
+        routerLink="/circle-of-fifths/practice"
         routerLinkActive="is-active"
         ariaCurrentWhenActive="page"
       >
-        {{ t().nav.learn }}
+        {{ t().nav.practice }}
       </a>
     </nav>
 

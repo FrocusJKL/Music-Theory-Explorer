@@ -15,8 +15,9 @@ async function analyze(page: Page) {
 
 test.describe('accessibility', () => {
   for (const pageUnderTest of [
-    { name: 'explorer', path: '/' },
-    { name: 'learning', path: '/learn' },
+    { name: 'home', path: '/' },
+    { name: 'explorer', path: '/circle-of-fifths' },
+    { name: 'learning', path: '/circle-of-fifths/practice' },
   ]) {
     test(`${pageUnderTest.name} page has no detectable WCAG violations`, async ({ page }) => {
       await page.goto(pageUnderTest.path);
@@ -27,7 +28,7 @@ test.describe('accessibility', () => {
   }
 
   test('light theme has no detectable WCAG violations', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/circle-of-fifths');
     await page.getByRole('button', { name: 'Cambiar al tema claro' }).click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 
@@ -35,7 +36,7 @@ test.describe('accessibility', () => {
   });
 
   test('feedback state has no detectable WCAG violations', async ({ page }) => {
-    await page.goto('/learn');
+    await page.goto('/circle-of-fifths/practice');
 
     const firstOption = page
       .getByRole('group', { name: 'Opciones de respuesta' })

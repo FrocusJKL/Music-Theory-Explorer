@@ -10,7 +10,17 @@ export type IconName =
   | 'book-open'
   | 'target'
   | 'x'
-  | 'rotate-ccw';
+  | 'rotate-ccw'
+  | 'circle'
+  | 'layers'
+  | 'trending-up'
+  | 'move-horizontal'
+  | 'ear'
+  | 'guitar'
+  | 'route'
+  | 'help-circle'
+  | 'timer'
+  | 'activity';
 
 @Component({
   selector: 'app-icon',
@@ -67,6 +77,55 @@ export type IconName =
         @case ('rotate-ccw') {
           <path d="M3 3v5h5" />
           <path d="M3.05 13A9 9 0 1 0 6 5.3L3 8" />
+        }
+        @case ('circle') {
+          <circle cx="12" cy="12" r="8.5" />
+          <circle cx="12" cy="3.5" r="1.4" />
+          <circle cx="20.5" cy="12" r="1.4" />
+          <circle cx="12" cy="20.5" r="1.4" />
+          <circle cx="3.5" cy="12" r="1.4" />
+          <circle cx="12" cy="12" r="2.2" />
+        }
+        @case ('layers') {
+          <path d="m12 3 8.5 4.5L12 12 3.5 7.5 12 3Z" />
+          <path d="m3.5 12 8.5 4.5 8.5-4.5" />
+          <path d="m3.5 16.5 8.5 4.5 8.5-4.5" />
+        }
+        @case ('trending-up') {
+          <path d="m3 17 6-6 4 4 8-8" />
+          <path d="M15 7h6v6" />
+        }
+        @case ('move-horizontal') {
+          <path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4" />
+        }
+        @case ('ear') {
+          <path d="M6 8a6 6 0 1 1 10.3 4.2c-1.3 1.3-2.3 2.1-2.3 4.3a3 3 0 0 1-5.2 2" />
+          <path d="M9 8a3 3 0 0 1 5.5-1.6" />
+        }
+        @case ('guitar') {
+          <path d="M14.5 9.5 21 3" />
+          <path d="M17 3h4v4" />
+          <path
+            d="M13 11c1.7 1.7 1.7 4.3 0 6l-1.2 1.2a3 3 0 0 1-4.2 0l-2.8-2.8a3 3 0 0 1 0-4.2L6 10c1.7-1.7 4.3-1.7 6 0l1 1Z"
+          />
+          <circle cx="9" cy="15" r="1.4" />
+        }
+        @case ('route') {
+          <circle cx="6" cy="6" r="2.5" />
+          <circle cx="18" cy="18" r="2.5" />
+          <path d="M8.5 6H14a4 4 0 0 1 0 8H9a4 4 0 0 0 0 8h6.5" />
+        }
+        @case ('help-circle') {
+          <circle cx="12" cy="12" r="9" />
+          <path d="M9.5 9a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.1 1-1.1 1.7v.5" />
+          <path d="M12 17h.01" />
+        }
+        @case ('timer') {
+          <circle cx="12" cy="13.5" r="7.5" />
+          <path d="M12 9.5v4l2.5 1.5M9 2h6M12 2v2" />
+        }
+        @case ('activity') {
+          <path d="M3 12h4l2.5-7 5 14 2.5-7h4" />
         }
       }
     </svg>

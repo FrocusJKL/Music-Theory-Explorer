@@ -5,7 +5,7 @@ test.describe('circle explorer', () => {
     const pageErrors: string[] = [];
     page.on('pageerror', (error) => pageErrors.push(error.message));
 
-    await page.goto('/');
+    await page.goto('/circle-of-fifths');
 
     await expect(page).toHaveTitle(/Círculo de quintas/);
     await expect(page.getByRole('heading', { level: 1, name: 'Círculo de quintas' })).toBeVisible();
@@ -39,7 +39,7 @@ test.describe('circle explorer', () => {
   });
 
   test('supports keyboard navigation across the circle', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/circle-of-fifths');
 
     const cMajor = page.getByRole('button', { name: /^C Am/ });
     await cMajor.focus();
@@ -52,7 +52,7 @@ test.describe('circle explorer', () => {
   });
 
   test('persists language, notation and theme preferences', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/circle-of-fifths');
 
     await page.getByRole('button', { name: 'English' }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Circle of fifths' })).toBeVisible();
@@ -78,7 +78,7 @@ test.describe('circle explorer', () => {
   });
 
   test('ships a valid installable manifest', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/circle-of-fifths');
 
     await expect(page.locator('link[rel="manifest"]')).toHaveAttribute(
       'href',
@@ -94,7 +94,7 @@ test.describe('circle explorer', () => {
       icons?: { sizes?: string; purpose?: string }[];
     };
 
-    expect(manifest.name).toBe('Circle of Fifths Explorer');
+    expect(manifest.name).toBe('Music Studio');
     expect(manifest.display).toBe('standalone');
     expect(manifest.icons?.some((icon) => icon.purpose === 'maskable')).toBe(true);
     expect(manifest.icons?.some((icon) => icon.sizes === '512x512')).toBe(true);
@@ -102,14 +102,14 @@ test.describe('circle explorer', () => {
 
   test('has no horizontal overflow on a mobile viewport', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto('/');
+    await page.goto('/circle-of-fifths');
 
     const hasOverflow = await page.evaluate(
       () => document.documentElement.scrollWidth > window.innerWidth + 1,
     );
     expect(hasOverflow).toBe(false);
 
-    await page.getByRole('link', { name: 'Aprender' }).click();
+    await page.getByRole('link', { name: 'Practicar', exact: true }).click();
     await expect(
       page.getByRole('heading', { level: 1, name: 'Practica teoría musical' }),
     ).toBeVisible();

@@ -1,7 +1,7 @@
 {
-  "name": "circle-of-fifths-explorer",
+  "name": "music-studio",
   "version": "0.1.0",
-  "description": "Interactive, bilingual music theory explorer built with Angular 20, signals and a custom design system.",
+  "description": "Standalone music theory studio built with Angular 20, signals and a custom design system.",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
@@ -14,7 +14,7 @@
     "e2e:ui": "playwright test --ui",
     "e2e:pwa": "npm run build && playwright test --config playwright.pwa.config.ts",
     "e2e:install": "playwright install chromium",
-    "preview": "serve -s dist/circle-of-fifths-explorer/browser -l 4300",
+    "preview": "serve -s dist/music-studio/browser -l 4300",
     "lint": "ng lint",
     "lint:fix": "ng lint --fix",
     "format": "prettier --write .",

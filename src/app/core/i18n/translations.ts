@@ -2,11 +2,12 @@ import { UiLanguage } from '../models/ui-language';
 
 const es = {
   meta: {
-    title: 'Circle of Fifths Explorer · Teoría musical interactiva',
-    exploreTitle: 'Círculo de quintas · Circle of Fifths Explorer',
-    learnTitle: 'Practicar teoría musical · Circle of Fifths Explorer',
+    title: 'Music Studio · Teoría musical interactiva',
+    studioTitle: 'Music Studio · Teoría musical interactiva',
+    exploreTitle: 'Círculo de quintas · Music Studio',
+    learnTitle: 'Practicar teoría musical · Music Studio',
     description:
-      'Explora el círculo de quintas y comprende tonalidades, relaciones, armaduras, escalas y acordes con una experiencia visual e interactiva.',
+      'Music Studio es un estudio interactivo de teoría musical: explora el círculo de quintas, tonalidades, escalas, acordes, piano y ejercicios.',
   },
   pwa: {
     updateAvailable: 'Hay una nueva versión disponible.',
@@ -14,15 +15,16 @@ const es = {
     unrecoverable: 'La aplicación se actualizó. Recarga para continuar.',
   },
   app: {
-    name: 'Circle of Fifths',
-    accent: 'Explorer',
+    name: 'Music',
+    accent: 'Studio',
     tagline: 'Teoría musical visual e interactiva',
   },
   skipToContent: 'Saltar al contenido',
   nav: {
     ariaLabel: 'Navegación principal',
-    explore: 'Explorar',
-    learn: 'Aprender',
+    studio: 'Studio',
+    circle: 'Círculo de quintas',
+    practice: 'Practicar',
   },
   header: {
     language: 'Idioma de la interfaz',
@@ -37,7 +39,78 @@ const es = {
   footer: {
     tagline: 'Aprende teoría musical experimentando.',
     stack: 'Angular 20 · Signals · PWA',
-    copyright: 'Circle of Fifths Explorer',
+    copyright: 'Music Studio',
+  },
+  studio: {
+    eyebrow: 'Music Studio',
+    title: 'Tu estudio de teoría musical',
+    subtitle:
+      'Herramientas visuales e interactivas para entender tonalidades, escalas, acordes y ritmo a tu propio ritmo.',
+    openFeatured: 'Abrir el círculo de quintas',
+    catalogEyebrow: 'Módulos',
+    catalogTitle: 'Explora el estudio',
+    catalogSubtitle:
+      'Cada módulo es una herramienta independiente que comparte navegación, diseño y preferencias.',
+    modulesLabel: 'módulos',
+    available: 'Disponible',
+    planned: 'Próximamente',
+    open: 'Abrir',
+    categories: {
+      explore: 'Explorar',
+      practice: 'Practicar',
+      reference: 'Referencia',
+      rhythm: 'Ritmo',
+    },
+  },
+  modules: {
+    'circle-of-fifths': {
+      title: 'Circle of Fifths Explorer',
+      summary: 'Explora las doce tonalidades, sus relaciones, armaduras, escalas, acordes y piano.',
+    },
+    'chord-explorer': {
+      title: 'Chord Explorer',
+      summary: 'Construye y compara acordes, inversiones y funciones dentro de una tonalidad.',
+    },
+    'scale-explorer': {
+      title: 'Scale Explorer',
+      summary: 'Visualiza escalas mayores, menores y modos sobre el teclado.',
+    },
+    'interval-trainer': {
+      title: 'Interval Trainer',
+      summary: 'Reconoce y practica intervalos por nombre, número y calidad.',
+    },
+    'ear-training': {
+      title: 'Ear Training',
+      summary: 'Entrena el oído con intervalos, acordes y progresiones.',
+    },
+    'piano-keyboard': {
+      title: 'Piano Keyboard',
+      summary: 'Teclado interactivo de dos octavas con notas y acordes resaltados.',
+    },
+    'guitar-fretboard': {
+      title: 'Guitar Fretboard',
+      summary: 'Explora el mástil, las posiciones y las notas de cada escala.',
+    },
+    'chord-progression-builder': {
+      title: 'Chord Progression Builder',
+      summary: 'Encadena grados y descubre cómo se resuelven las progresiones.',
+    },
+    'music-quiz': {
+      title: 'Music Quiz',
+      summary: 'Preguntas breves de teoría musical con puntuación y rachas.',
+    },
+    'music-dictionary': {
+      title: 'Music Dictionary',
+      summary: 'Glosario de términos, símbolos y conceptos musicales.',
+    },
+    metronome: {
+      title: 'Metronome',
+      summary: 'Practica con pulso, tempo y acentuación configurables.',
+    },
+    'rhythm-trainer': {
+      title: 'Rhythm Trainer',
+      summary: 'Lee, reproduce y reconoce patrones rítmicos.',
+    },
   },
   common: {
     preview: 'Vista previa',
@@ -141,11 +214,12 @@ export type Translations = DeepString<typeof es>;
 
 const en: Translations = {
   meta: {
-    title: 'Circle of Fifths Explorer · Interactive music theory',
-    exploreTitle: 'Circle of fifths · Circle of Fifths Explorer',
-    learnTitle: 'Practice music theory · Circle of Fifths Explorer',
+    title: 'Music Studio · Interactive music theory',
+    studioTitle: 'Music Studio · Interactive music theory',
+    exploreTitle: 'Circle of fifths · Music Studio',
+    learnTitle: 'Practice music theory · Music Studio',
     description:
-      'Explore the circle of fifths and understand keys, relationships, key signatures, scales and chords through a visual, interactive experience.',
+      'Music Studio is an interactive music theory studio: explore the circle of fifths, keys, scales, chords, piano and exercises.',
   },
   pwa: {
     updateAvailable: 'A new version is available.',
@@ -153,15 +227,16 @@ const en: Translations = {
     unrecoverable: 'The app was updated. Reload to continue.',
   },
   app: {
-    name: 'Circle of Fifths',
-    accent: 'Explorer',
+    name: 'Music',
+    accent: 'Studio',
     tagline: 'Visual, interactive music theory',
   },
   skipToContent: 'Skip to content',
   nav: {
     ariaLabel: 'Main navigation',
-    explore: 'Explore',
-    learn: 'Learn',
+    studio: 'Studio',
+    circle: 'Circle of fifths',
+    practice: 'Practice',
   },
   header: {
     language: 'Interface language',
@@ -176,7 +251,79 @@ const en: Translations = {
   footer: {
     tagline: 'Learn music theory by experimenting.',
     stack: 'Angular 20 · Signals · PWA',
-    copyright: 'Circle of Fifths Explorer',
+    copyright: 'Music Studio',
+  },
+  studio: {
+    eyebrow: 'Music Studio',
+    title: 'Your music theory studio',
+    subtitle:
+      'Visual, interactive tools to understand keys, scales, chords and rhythm at your own pace.',
+    openFeatured: 'Open the circle of fifths',
+    catalogEyebrow: 'Modules',
+    catalogTitle: 'Explore the studio',
+    catalogSubtitle:
+      'Each module is an independent tool that shares navigation, design and preferences.',
+    modulesLabel: 'modules',
+    available: 'Available',
+    planned: 'Coming soon',
+    open: 'Open',
+    categories: {
+      explore: 'Explore',
+      practice: 'Practice',
+      reference: 'Reference',
+      rhythm: 'Rhythm',
+    },
+  },
+  modules: {
+    'circle-of-fifths': {
+      title: 'Circle of Fifths Explorer',
+      summary:
+        'Explore the twelve keys, their relationships, signatures, scales, chords and piano.',
+    },
+    'chord-explorer': {
+      title: 'Chord Explorer',
+      summary: 'Build and compare chords, inversions and functions inside a key.',
+    },
+    'scale-explorer': {
+      title: 'Scale Explorer',
+      summary: 'Visualise major, minor and modal scales on the keyboard.',
+    },
+    'interval-trainer': {
+      title: 'Interval Trainer',
+      summary: 'Recognise and practise intervals by name, number and quality.',
+    },
+    'ear-training': {
+      title: 'Ear Training',
+      summary: 'Train your ear with intervals, chords and progressions.',
+    },
+    'piano-keyboard': {
+      title: 'Piano Keyboard',
+      summary: 'Interactive two-octave keyboard with highlighted notes and chords.',
+    },
+    'guitar-fretboard': {
+      title: 'Guitar Fretboard',
+      summary: 'Explore the fretboard, positions and the notes of each scale.',
+    },
+    'chord-progression-builder': {
+      title: 'Chord Progression Builder',
+      summary: 'Chain degrees together and discover how progressions resolve.',
+    },
+    'music-quiz': {
+      title: 'Music Quiz',
+      summary: 'Short music theory questions with scoring and streaks.',
+    },
+    'music-dictionary': {
+      title: 'Music Dictionary',
+      summary: 'Glossary of musical terms, symbols and concepts.',
+    },
+    metronome: {
+      title: 'Metronome',
+      summary: 'Practise with configurable pulse, tempo and accents.',
+    },
+    'rhythm-trainer': {
+      title: 'Rhythm Trainer',
+      summary: 'Read, perform and recognise rhythmic patterns.',
+    },
   },
   common: {
     preview: 'Preview',

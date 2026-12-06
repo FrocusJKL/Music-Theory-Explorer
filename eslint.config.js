@@ -52,8 +52,9 @@ module.exports = tseslint.config(
         { type: 'shared-music', pattern: 'src/app/shared/music/**/*' },
         { type: 'shared', pattern: 'src/app/shared/**/*' },
         { type: 'layout', pattern: 'src/app/layout/**/*' },
-        { type: 'feature-circle', pattern: 'src/app/features/circle/**/*' },
-        { type: 'feature-learning', pattern: 'src/app/features/learning/**/*' },
+        { type: 'platform', pattern: 'src/app/platform/**/*' },
+        { type: 'feature-circle', pattern: 'src/app/features/circle-of-fifths/**/*' },
+        { type: 'feature-home', pattern: 'src/app/features/home/**/*' },
         { type: 'app', pattern: 'src/app' },
         { type: 'app', pattern: 'src' },
       ],
@@ -87,15 +88,27 @@ module.exports = tseslint.config(
               allow: { to: { element: { types: ['layout', 'shared', 'core'] } } },
             },
             {
-              from: { element: { type: 'feature-circle' } },
-              allow: { to: { element: { types: ['feature-circle', 'shared', 'core'] } } },
-            },
-            {
-              from: { element: { type: 'feature-learning' } },
+              from: { element: { type: 'platform' } },
               allow: {
                 to: {
-                  element: { types: ['feature-learning', 'feature-circle', 'shared', 'core'] },
+                  element: { types: ['platform', 'feature-circle', 'shared', 'core'] },
                 },
+              },
+            },
+            {
+              from: { element: { type: 'feature-circle' } },
+              allow: {
+                to: {
+                  element: {
+                    types: ['feature-circle', 'shared', 'core', 'platform'],
+                  },
+                },
+              },
+            },
+            {
+              from: { element: { type: 'feature-home' } },
+              allow: {
+                to: { element: { types: ['feature-home', 'shared', 'core', 'platform'] } },
               },
             },
             {
@@ -106,10 +119,11 @@ module.exports = tseslint.config(
                     types: [
                       'app',
                       'layout',
+                      'platform',
                       'shared',
                       'core',
                       'feature-circle',
-                      'feature-learning',
+                      'feature-home',
                     ],
                   },
                 },

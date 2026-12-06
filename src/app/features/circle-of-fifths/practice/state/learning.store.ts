@@ -1,13 +1,13 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
 
-import { LEARNING_STORAGE_KEY } from '../../../core/constants/storage';
+import { LEARNING_STORAGE_KEY } from '../../../../core/constants/storage';
 import {
   ExerciseType,
   EXERCISE_TYPES,
   generateExercise,
   LearningExercise,
-} from '../../../core/music/learning/exercise-generator';
-import { StorageService } from '../../../core/services/storage.service';
+} from '../../../../core/music/learning/exercise-generator';
+import { StorageService } from '../../../../core/services/storage.service';
 
 const POINTS_FIRST_TRY = 10;
 const POINTS_AFTER_RETRY = 5;

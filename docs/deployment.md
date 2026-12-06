@@ -7,7 +7,7 @@ npm ci
 npm run build
 ```
 
-The production bundle is written to `dist/circle-of-fifths-explorer/browser`. It includes:
+The production bundle is written to `dist/music-studio/browser`. It includes:
 
 - `index.html`,
 - hashed JS/CSS chunks,
@@ -23,14 +23,16 @@ The build enforces the budgets in `angular.json`:
 | Initial bundle  | 500kB   | 1MB   |
 | Component style | 8kB     | 16kB  |
 
-The current initial bundle is about 313kB raw / 88kB transferred.
+The current initial bundle is about 321kB raw / 90kB transferred. Each available module is its own
+lazy chunk; the studio home is about 8kB and the Circle module about 33kB.
 
 ## Hosting requirements
 
 1. **HTTPS** — service workers only register in a secure context (`localhost` is exempt for local
    checks).
-2. **SPA fallback** — rewrite unknown paths to `index.html` so `/learn` works on a hard refresh.
-   The router has no server-side rendering; it redirects unknown routes to `/`.
+2. **SPA fallback** — rewrite unknown paths to `index.html` so `/circle-of-fifths`,
+   `/circle-of-fifths/practice` and `/learn` work on a hard refresh. The router has no server-side
+   rendering; it redirects unknown routes to `/`.
 3. **Do not cache the app shell yourself.** Let the Angular service worker manage `index.html`,
    `ngsw.json`, `ngsw-worker.js` and hashed assets. If the host adds its own long-lived cache for
    `index.html`, updates cannot be discovered.
@@ -60,9 +62,9 @@ npm run build
 npm run e2e:pwa
 ```
 
-`e2e:pwa` starts `serve` on port 4300, loads the production app, warms both lazy routes, waits for
-the service worker to control the page, switches the browser context offline and verifies that the
-circle route and the learning route still render.
+`e2e:pwa` starts `serve` on port 4300, loads the production app, warms the home, circle and practice
+routes, waits for the service worker to control the page, switches the browser context offline and
+verifies that the studio home and both module routes still render.
 
 Manual checks before publishing:
 
@@ -70,7 +72,8 @@ Manual checks before publishing:
 - Offline reload from the installed app.
 - Update banner appears after deploying a new build while an old tab remains open.
 - Manifest icons at 192, 512 and maskable sizes are present.
-- `/learn` deep link works on the host.
+- `/circle-of-fifths`, `/circle-of-fifths/practice` and the legacy `/learn` redirect work on the
+  host.
 
 ## Continuous integration
 

@@ -2,29 +2,55 @@
 
 ## Single-product boundary
 
-This repository is one standalone product: a music theory explorer. It is not a suite, a platform
-or a shared frontend for other applications.
+This repository is one standalone product: a music theory studio. Its modules are internal
+capabilities of the same application, not separate apps or a suite of tools.
 
-- `core`, `shared` and `features` are internal layering boundaries of this app, not packages meant
-  to be consumed by other products.
+- `core`, `shared`, `layout`, `platform` and `features` are internal layering boundaries, not
+  packages meant to be consumed by other products.
 - Do not introduce cross-app abstractions, shared design-system packages or platform services for
   hypothetical future applications.
 - Every feature must serve music theory or music practice. Non-music domains are out of scope.
 - The only planned feature areas are music-focused: chord and scale exploration, piano, ear and
-  interval training, progression building, guitar fretboard and quizzes.
+  interval training, progression building, guitar fretboard, dictionary, metronome, rhythm and
+  quizzes.
+
+See [music-studio-architecture.md](music-studio-architecture.md) for the full target design.
 
 ## Dependency direction
 
 ```text
-features -> shared -> core
-layout   -> shared -> core
-core     -> no Angular feature or layout code
+app / platform registry
+        │
+        ├── features (lazy) ──► shared ──► core
+        │                            └──► platform (contract only)
+        │
+        └── layout ──► shared ──► core
 ```
 
-The `core/music` directory is framework-independent domain code. It owns musical models and pure
-calculations. Components only format and present values supplied by stores or services.
+- A feature may import its own files, `shared`, `core` and the platform module contract.
+- A feature must not import another feature, except the Circle module composing its own practice
+  subroute.
+- `shared` and `core` never import features or the registry.
+- `platform` imports feature definitions to compose the catalog; it never imports feature pages.
+- `core/music` is framework-independent domain code with no Angular dependencies.
 
 `shared` means shared inside this application. It is not a cross-product library.
+
+## Module registry
+
+`platform/music-module.ts` defines the contract:
+
+- `id`, `slug`, `category`, `icon` and `order` for every module,
+- `available` modules expose `loadRoutes`,
+- `planned` modules expose metadata only.
+
+`platform/module-registry.ts` composes `MUSIC_MODULES` from the Circle definition and the planned
+metadata, derives `AVAILABLE_MODULES` and builds `MODULE_ROUTES`. `app.routes.ts` consumes those
+routes, and the studio home consumes the full catalog. Adding a module therefore means adding a
+feature definition and one registry entry, not editing the shell, home page and router separately.
+
+Planned modules add no routes, lazy chunks or focusable navigation. The registry contract is covered
+by `platform/module-registry.spec.ts`.
 
 ## State
 
@@ -52,6 +78,10 @@ music models, but not on feature stores.
 
 `PageTitleService` owns the document title. It combines the active route with the current interface
 language, so titles stay localized without adding title metadata to every route.
+
+The studio home renders the registry catalog. Available modules are links with a single focusable
+title; planned modules are static articles with a “coming soon” badge. The header keeps global
+navigation small: Studio, the current module and its practice route.
 
 ## Accessibility
 
@@ -90,9 +120,11 @@ keeps the lazy feature chunks available offline.
 
 - **Unit/domain:** Vitest with the Angular unit-test builder, plus `@testing-library/angular` for
   component tests.
-- **End-to-end:** Playwright runs `e2e/*.spec.ts` against the dev server, covering the circle,
-  keyboard navigation, preferences, learning flow, mobile overflow, manifest integrity and axe
-  audits.
+- **Registry:** Vitest verifies unique ids and slugs, the available/planned split, route derivation
+  and category/order metadata.
+- **End-to-end:** Playwright runs `e2e/*.spec.ts` against the dev server, covering the studio home,
+  circle, keyboard navigation, preferences, learning flow, legacy redirect, mobile overflow,
+  manifest integrity and axe audits.
 - **Offline:** `e2e-pwa/*.spec.ts` runs against the production preview, waits for service-worker
   control, goes offline and verifies both lazy routes still render.
 

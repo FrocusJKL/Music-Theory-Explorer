@@ -1,18 +1,22 @@
 import { expect, test } from '@playwright/test';
 
-test('serves the application while offline after the service worker takes control', async ({
+test('serves the studio while offline after the service worker takes control', async ({
   page,
   context,
 }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1, name: 'Círculo de quintas' })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Tu estudio de teoría musical' }),
+  ).toBeVisible();
 
-  // Warm the lazy learning chunk while the network is still available.
-  await page.getByRole('link', { name: 'Aprender' }).click();
+  // Warm both lazy module chunks while the network is still available.
+  await page.getByRole('link', { name: 'Círculo de quintas', exact: true }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Círculo de quintas' })).toBeVisible();
+  await page.getByRole('link', { name: 'Practicar', exact: true }).click();
   await expect(
     page.getByRole('heading', { level: 1, name: 'Practica teoría musical' }),
   ).toBeVisible();
-  await page.getByRole('link', { name: 'Explorar' }).click();
+  await page.getByRole('link', { name: 'Studio', exact: true }).click();
 
   await page.waitForFunction(
     async () => {
@@ -38,9 +42,14 @@ test('serves the application while offline after the service worker takes contro
   await context.setOffline(true);
   await page.reload();
 
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Tu estudio de teoría musical' }),
+  ).toBeVisible();
+
+  await page.getByRole('link', { name: 'Círculo de quintas', exact: true }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Círculo de quintas' })).toBeVisible();
 
-  await page.getByRole('link', { name: 'Aprender' }).click();
+  await page.getByRole('link', { name: 'Practicar', exact: true }).click();
   await expect(
     page.getByRole('heading', { level: 1, name: 'Practica teoría musical' }),
   ).toBeVisible();

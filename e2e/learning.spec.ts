@@ -36,7 +36,7 @@ async function solveCurrentRound(page: Page): Promise<void> {
 
 test.describe('learning mode', () => {
   test('answers a round, shows retry feedback and advances', async ({ page }) => {
-    await page.goto('/learn');
+    await page.goto('/circle-of-fifths/practice');
 
     await expect(page).toHaveTitle(/Practicar teoría musical/);
     await expect(
@@ -71,7 +71,7 @@ test.describe('learning mode', () => {
   });
 
   test('restarts a session while keeping the persisted best streak', async ({ page }) => {
-    await page.goto('/learn');
+    await page.goto('/circle-of-fifths/practice');
     await page.evaluate(() =>
       localStorage.setItem('cof:v1:learning', JSON.stringify({ bestStreak: 7 })),
     );
@@ -91,7 +91,7 @@ test.describe('learning mode', () => {
   });
 
   test('switches the exercise UI to English and letter notation', async ({ page }) => {
-    await page.goto('/learn');
+    await page.goto('/circle-of-fifths/practice');
 
     await page.getByRole('button', { name: 'English' }).click();
     await expect(
@@ -114,7 +114,7 @@ test.describe('learning mode', () => {
 
   test('keeps the quiz usable on a mobile viewport', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto('/learn');
+    await page.goto('/circle-of-fifths/practice');
 
     await expect(optionButtons(page)).toHaveCount(4);
 

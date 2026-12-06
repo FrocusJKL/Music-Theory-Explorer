@@ -3,7 +3,22 @@
 ## Scope guardrail
 
 This is a standalone, music-only product. Phases and future work must not introduce a multi-app
-suite, cross-product platform code or non-music features.
+suite, cross-product platform code or non-music features. Every phase adds at most one music module
+unless it is platform work.
+
+## Phase 0 — Music Studio platform foundation
+
+Delivered:
+
+- Typed `MusicModule` contract with `available` and `planned` states.
+- `platform/module-registry.ts` as the composition root for the catalog and routes.
+- All twelve module definitions; only Circle of Fifths is available.
+- Studio home at `/` with modules grouped by category. Planned cards are not focusable.
+- Circle explorer at `/circle-of-fifths`; practice at `/circle-of-fifths/practice`; `/learn`
+  redirects to the new practice route.
+- Localized titles derived from route and language.
+- Registry contract tests and home-page E2E/axe coverage.
+- Product rebrand across metadata, manifest, package and docs.
 
 ## Phase 1 — Foundations
 
@@ -51,3 +66,9 @@ Delivered:
 - Localized document titles and an in-app service-worker update banner.
 - Installable manifest, maskable icons, robots file, performance budgets and production caching.
 - [Accessibility](accessibility.md) and [deployment](deployment.md) documentation.
+
+## Next module phases
+
+One phase per module. Each phase delivers domain code under `core/music`, UI, tests, accessibility,
+docs and a new registry entry. No module is scaffolded before its phase starts; planned entries stay
+metadata-only.

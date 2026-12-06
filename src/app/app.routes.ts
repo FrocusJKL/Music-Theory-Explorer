@@ -1,19 +1,18 @@
 import { Routes } from '@angular/router';
 
+import { MODULE_ROUTES } from './platform/module-registry';
+
 export const routes: Routes = [
   {
     path: '',
     loadComponent: () =>
-      import('./features/circle/pages/circle-page/circle-page').then(
-        ({ CirclePage }) => CirclePage,
-      ),
+      import('./features/home/pages/studio-home/studio-home').then(({ StudioHome }) => StudioHome),
   },
+  ...MODULE_ROUTES,
   {
+    // Legacy link kept so old bookmarks keep working.
     path: 'learn',
-    loadComponent: () =>
-      import('./features/learning/pages/learning-page/learning-page').then(
-        ({ LearningPage }) => LearningPage,
-      ),
+    redirectTo: 'circle-of-fifths/practice',
   },
   {
     path: '**',

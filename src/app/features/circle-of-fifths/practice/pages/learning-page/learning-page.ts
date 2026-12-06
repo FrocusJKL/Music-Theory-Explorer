@@ -10,16 +10,16 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-import { ExerciseOption } from '../../../../core/music/learning/exercise-generator';
-import { MusicalKey } from '../../../../core/music/models/key';
-import { buildMajorScale } from '../../../../core/music/theory/scale-theory';
-import { I18nService } from '../../../../core/services/i18n.service';
-import { NomenclatureService } from '../../../../core/services/nomenclature.service';
-import { NotePill } from '../../../../shared/music/note-pill/note-pill';
-import { Badge } from '../../../../shared/ui/badge/badge';
-import { ButtonDirective } from '../../../../shared/ui/button/button.directive';
-import { Icon, IconName } from '../../../../shared/ui/icon/icon';
-import { PageIntro } from '../../../../shared/ui/page-intro/page-intro';
+import { ExerciseOption } from '../../../../../core/music/learning/exercise-generator';
+import { MusicalKey } from '../../../../../core/music/models/key';
+import { buildMajorScale } from '../../../../../core/music/theory/scale-theory';
+import { I18nService } from '../../../../../core/services/i18n.service';
+import { NomenclatureService } from '../../../../../core/services/nomenclature.service';
+import { NotePill } from '../../../../../shared/music/note-pill/note-pill';
+import { Badge } from '../../../../../shared/ui/badge/badge';
+import { ButtonDirective } from '../../../../../shared/ui/button/button.directive';
+import { Icon, IconName } from '../../../../../shared/ui/icon/icon';
+import { PageIntro } from '../../../../../shared/ui/page-intro/page-intro';
 import { LearningStore } from '../../state/learning.store';
 
 interface PracticeItem {

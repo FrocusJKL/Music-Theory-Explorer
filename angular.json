@@ -8,7 +8,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "circle-of-fifths-explorer": {
+    "music-studio": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -68,10 +68,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "circle-of-fifths-explorer:build:production"
+              "buildTarget": "music-studio:build:production"
             },
             "development": {
-              "buildTarget": "circle-of-fifths-explorer:build:development"
+              "buildTarget": "music-studio:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -82,7 +82,7 @@
         "test": {
           "builder": "@angular/build:unit-test",
           "options": {
-            "buildTarget": "circle-of-fifths-explorer:build:development",
+            "buildTarget": "music-studio:build:development",
             "tsConfig": "tsconfig.spec.json",
             "runner": "vitest",
             "include": ["src/**/*.spec.ts"],

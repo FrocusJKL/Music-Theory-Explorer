@@ -9,6 +9,7 @@ the same model manually.
 `e2e/accessibility.spec.ts` runs axe with the `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa` and
 `wcag22aa` tags against:
 
+- the studio home in the default dark theme,
 - the circle explorer in the default dark theme,
 - the learning page in the default dark theme,
 - the explorer in the light theme,
@@ -49,6 +50,8 @@ Additional rules:
 ## Keyboard model
 
 - A skip link is the first focusable element and jumps to `#main-content`.
+- The home catalog uses heading levels and lists. Available modules are links; planned modules are
+  static articles, so they never enter the tab order.
 - The circle is exposed as a group of twelve native buttons. Arrow keys move selection and focus
   clockwise/counter-clockwise; `Enter` and `Space` activate the focused key.
 - Relation buttons and the piano keys are native buttons and participate in normal tab order.

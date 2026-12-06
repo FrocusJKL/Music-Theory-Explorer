@@ -29,11 +29,19 @@ export class PageTitleService {
 
     effect(() => {
       const translations = this.i18n.t();
-      const isLearning = this.currentUrl().startsWith('/learn');
+      const url = this.currentUrl();
 
-      this.document.title = isLearning
-        ? translations.meta.learnTitle
-        : translations.meta.exploreTitle;
+      if (url.startsWith('/circle-of-fifths/practice')) {
+        this.document.title = translations.meta.learnTitle;
+        return;
+      }
+
+      if (url.startsWith('/circle-of-fifths')) {
+        this.document.title = translations.meta.exploreTitle;
+        return;
+      }
+
+      this.document.title = translations.meta.studioTitle;
     });
   }
 }

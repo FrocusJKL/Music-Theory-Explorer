@@ -1,0 +1,48 @@
+<div class="container page">
+  <app-page-intro
+    [eyebrow]="t().studio.eyebrow"
+    [title]="t().studio.title"
+    [subtitle]="t().studio.subtitle"
+  >
+    @if (featured(); as featuredModule) {
+      <a appButton variant="primary" size="md" [routerLink]="'/' + featuredModule.slug">
+        {{ t().studio.openFeatured }}
+        <app-icon name="arrow-right" [size]="15" />
+      </a>
+    }
+  </app-page-intro>
+
+  <section class="catalog" aria-labelledby="catalog-title">
+    <header class="catalog__header">
+      <div class="catalog__copy">
+        <span class="eyebrow">{{ t().studio.catalogEyebrow }}</span>
+        <h2 id="catalog-title">{{ t().studio.catalogTitle }}</h2>
+        <p>{{ t().studio.catalogSubtitle }}</p>
+      </div>
+      <app-badge tone="info">{{ moduleCount }} {{ t().studio.modulesLabel }}</app-badge>
+    </header>
+
+    @for (group of groups(); track group.id) {
+      <section class="module-group" [attr.aria-labelledby]="'group-' + group.id">
+        <div class="module-group__heading">
+          <h3 [id]="'group-' + group.id">{{ group.label }}</h3>
+          <span class="module-group__count">{{ group.modules.length }}</span>
+        </div>
+
+        <ul class="module-grid">
+          @for (item of group.modules; track item.module.id) {
+            <li>
+              <app-module-card
+                [module]="item.module"
+                [title]="item.title"
+                [summary]="item.summary"
+                [statusLabel]="statusLabel(item.module)"
+                [openLabel]="t().studio.open"
+              />
+            </li>
+          }
+        </ul>
+      </section>
+    }
+  </section>
+</div>
