@@ -16,8 +16,8 @@ export interface SegmentedOption {
           class="segmented__option"
           [class.is-active]="option.value === value()"
           [attr.aria-pressed]="option.value === value()"
-          [attr.aria-label]="option.ariaLabel ?? option.label"
-          [attr.title]="option.ariaLabel ?? option.label"
+          [attr.aria-label]="optionLabel(option)"
+          [attr.title]="optionLabel(option)"
           (click)="select(option.value)"
         >
           {{ option.label }}
@@ -78,6 +78,10 @@ export class SegmentedControl {
   readonly options = input.required<readonly SegmentedOption[]>();
   readonly value = model.required<string>();
   readonly ariaLabel = input.required<string>();
+
+  protected optionLabel(option: SegmentedOption): string {
+    return option.ariaLabel ? `${option.ariaLabel} ${option.label}` : option.label;
+  }
 
   protected select(value: string): void {
     this.value.set(value);

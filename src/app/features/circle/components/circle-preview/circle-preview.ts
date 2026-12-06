@@ -20,7 +20,7 @@ import { Badge } from '../../../../shared/ui/badge/badge';
   imports: [Badge],
   template: `
     <div class="preview">
-      <div class="preview__stage" [attr.aria-label]="ariaLabel()">
+      <div class="preview__stage" role="group" [attr.aria-label]="ariaLabel()">
         <app-badge class="preview__badge" tone="accent">{{ badge() }}</app-badge>
 
         <svg class="preview__canvas" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
@@ -77,6 +77,7 @@ import { Badge } from '../../../../shared/ui/badge/badge';
               (keydown)="onKeydown($event, node.index)"
             >
               <span class="key-node__major">{{ node.major }}</span>
+              {{ ' ' }}
               <span class="key-node__minor">{{ node.minor }}</span>
             </button>
           }
@@ -335,14 +336,16 @@ export class CirclePreview {
     CIRCLE_MAJOR_KEYS.map((key, index) => {
       const angle = ((index * 30 - 90) * Math.PI) / 180;
       const relative = buildMajorScale(key).notes[5];
+      const major = this.nomenclature.name(key.tonic);
+      const minor = `${this.nomenclature.name(relative)}m`;
 
       return {
         index,
         left: 50 + Math.cos(angle) * 39,
         top: 50 + Math.sin(angle) * 39,
-        major: this.nomenclature.name(key.tonic),
-        minor: `${this.nomenclature.name(relative)}m`,
-        ariaLabel: `${this.nomenclature.name(key.tonic)} ${this.t().common.major}`,
+        major,
+        minor,
+        ariaLabel: `${major} ${minor}, ${major} ${this.t().common.major}, ${this.t().circle.signature}: ${this.signatureLabel(key)}`,
       };
     }),
   );
@@ -405,5 +408,23 @@ export class CirclePreview {
 
   private relationIndex(offset: number): number {
     return (this.selectedIndex() + offset + 12) % 12;
+  }
+
+  private signatureLabel(key: (typeof CIRCLE_MAJOR_KEYS)[number]): string {
+    const signature = key.signature;
+    if (signature.count === 0) {
+      return this.t().common.noAccidentals;
+    }
+
+    const name =
+      signature.count === 1
+        ? signature.accidental === 'sharp'
+          ? this.t().common.sharp
+          : this.t().common.flat
+        : signature.accidental === 'sharp'
+          ? this.t().common.sharps
+          : this.t().common.flats;
+
+    return `${signature.count} ${name}`;
   }
 }

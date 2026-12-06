@@ -38,6 +38,12 @@ testem.log
 /typings
 __screenshots__/
 
+# End-to-end tests
+/playwright-report
+/test-results
+/blob-report
+/.playwright
+
 # System files
 .DS_Store
 Thumbs.db

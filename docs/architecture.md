@@ -28,12 +28,27 @@ introducing a global state library prematurely.
 
 ## Presentation
 
-The circle preview uses SVG for visual geometry and will use native HTML buttons for the actual
-interactive nodes. This keeps keyboard navigation, focus management and accessible names independent
-from the drawing layer.
+The circle preview uses SVG for visual geometry and native HTML buttons for the interactive nodes.
+This keeps keyboard navigation, focus management and accessible names independent from the drawing
+layer. The SVG decorations are `aria-hidden`; the buttons carry the full accessible names.
 
 Shared UI components are small and domain-agnostic. Musical presentation components may depend on
 music models, but not on feature stores.
+
+`PageTitleService` owns the document title. It combines the active route with the current interface
+language, so titles stay localized without adding title metadata to every route.
+
+## Accessibility
+
+Accessibility is a presentation concern with three layers:
+
+- semantic HTML and ARIA in components,
+- focus management in the shell and in feature pages,
+- automated axe-core checks in `e2e/accessibility.spec.ts`.
+
+The shell moves focus to `#main-content` after route changes. Learning mode owns its quiz focus
+sequence (answer → next → question) and uses `aria-disabled` rather than native `disabled` so focus
+is never lost. See [accessibility.md](accessibility.md).
 
 ## Future audio
 
@@ -49,4 +64,23 @@ English interface can still display Do Re Mi, and a Spanish interface can displa
 ## PWA
 
 The Angular service worker is enabled only in production. The manifest, icons and static assets are
-already part of the application build; network-dependent domain functionality is not assumed.
+part of the application build; network-dependent domain functionality is not assumed.
+
+`PwaUpdateService` isolates `SwUpdate` behind an application service and exposes update-ready and
+unrecoverable states as signals. `UpdateBanner` renders those states; no feature code depends on the
+service-worker API directly. `ngsw-config.json` prefetches the shell, assets, icons and manifest and
+keeps the lazy feature chunks available offline.
+
+## Testing
+
+- **Unit/domain:** Vitest with the Angular unit-test builder, plus `@testing-library/angular` for
+  component tests.
+- **End-to-end:** Playwright runs `e2e/*.spec.ts` against the dev server, covering the circle,
+  keyboard navigation, preferences, learning flow, mobile overflow, manifest integrity and axe
+  audits.
+- **Offline:** `e2e-pwa/*.spec.ts` runs against the production preview, waits for service-worker
+  control, goes offline and verifies both lazy routes still render.
+
+Feature and layout components are verified through their accessible roles and names, not CSS
+implementation details, unless a visual state (such as feedback classes) is the behaviour under
+test.

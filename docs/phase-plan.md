@@ -35,3 +35,14 @@ keyboard-complete interactions.
 
 E2E coverage, accessibility audit, performance checks, offline validation, documentation and
 deployment readiness.
+
+Delivered:
+
+- Playwright suites for the circle, learning mode, preferences, mobile layout, manifest integrity
+  and production offline navigation.
+- axe-core WCAG 2.1/2.2 A/AA audits for both pages, both themes and the quiz feedback state.
+- Contrast token corrections, richer accessible names, route focus management and quiz focus
+  sequencing.
+- Localized document titles and an in-app service-worker update banner.
+- Installable manifest, maskable icons, robots file, performance budgets and production caching.
+- [Accessibility](accessibility.md) and [deployment](deployment.md) documentation.

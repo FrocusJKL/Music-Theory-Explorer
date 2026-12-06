@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
+import { PageTitleService } from './core/services/page-title.service';
 import { ThemeService } from './core/services/theme.service';
 import { Shell } from './layout/shell/shell';
 
@@ -12,8 +13,9 @@ import { Shell } from './layout/shell/shell';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class App {
-  // Instantiating the service activates the reactive document theme effect.
+  // Instantiating the services activates their reactive document effects.
   constructor() {
     inject(ThemeService);
+    inject(PageTitleService);
   }
 }

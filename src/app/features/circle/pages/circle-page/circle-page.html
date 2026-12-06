@@ -10,6 +10,10 @@
     </a>
   </app-page-intro>
 
+  <p class="sr-only" role="status" aria-live="polite" aria-atomic="true">
+    {{ selectionAnnouncement() }}
+  </p>
+
   <div class="explorer-grid">
     <section class="panel circle-card">
       <header class="section-heading">
@@ -65,12 +69,15 @@
             <button
               type="button"
               class="relation"
-              [class]="'relation relation--' + relation.tone"
+              [class.relation--dominant]="relation.tone === 'dominant'"
+              [class.relation--subdominant]="relation.tone === 'subdominant'"
+              [class.relation--relative]="relation.tone === 'relative'"
               [attr.aria-label]="relation.role + ': ' + relation.key"
               (click)="selectRelation(relationIndex)"
             >
               <span class="relation__dot" aria-hidden="true"></span>
               <span class="relation__role">{{ relation.role }}</span>
+              {{ ' ' }}
               <span class="relation__key">{{ relation.key }}</span>
               <app-icon name="arrow-right" [size]="13" />
             </button>

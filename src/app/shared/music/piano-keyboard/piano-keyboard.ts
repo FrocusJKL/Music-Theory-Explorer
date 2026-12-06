@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
 
 import { Accidental, noteName } from '../../../core/music/models/note-name';
+import { I18nService } from '../../../core/services/i18n.service';
 import { NomenclatureService } from '../../../core/services/nomenclature.service';
 
 interface PianoKey {
@@ -42,7 +43,7 @@ const BLACK_KEYS: readonly { readonly pitchClass: number; readonly whiteOffset: 
                 class="piano-key piano-key--white"
                 [class.piano-key--highlighted]="isHighlighted(key)"
                 [class.piano-key--tonic]="isTonic(key)"
-                [attr.aria-label]="key.label"
+                [attr.aria-label]="keyAriaLabel(key)"
                 (click)="notePressed.emit(key.pitchClass)"
               >
                 <span class="piano-key__label">{{ key.label }}</span>
@@ -50,7 +51,7 @@ const BLACK_KEYS: readonly { readonly pitchClass: number; readonly whiteOffset: 
             }
           </div>
 
-          <div class="keyboard__blacks" aria-hidden="false">
+          <div class="keyboard__blacks">
             @for (key of blackKeys(); track key.id) {
               <button
                 type="button"
@@ -58,7 +59,7 @@ const BLACK_KEYS: readonly { readonly pitchClass: number; readonly whiteOffset: 
                 [class.piano-key--highlighted]="isHighlighted(key)"
                 [class.piano-key--tonic]="isTonic(key)"
                 [style.left.%]="key.left"
-                [attr.aria-label]="key.label"
+                [attr.aria-label]="keyAriaLabel(key)"
                 (click)="notePressed.emit(key.pitchClass)"
               >
                 <span class="piano-key__label">{{ key.label }}</span>
@@ -218,6 +219,8 @@ const BLACK_KEYS: readonly { readonly pitchClass: number; readonly whiteOffset: 
 })
 export class PianoKeyboard {
   private readonly nomenclature = inject(NomenclatureService);
+  private readonly i18n = inject(I18nService);
+  protected readonly t = this.i18n.t;
 
   readonly highlightedPitchClasses = input.required<readonly number[]>();
   readonly tonicPitchClass = input.required<number>();
@@ -236,6 +239,20 @@ export class PianoKeyboard {
 
   protected isTonic(key: PianoKey): boolean {
     return key.pitchClass === this.tonicPitchClass();
+  }
+
+  protected keyAriaLabel(key: PianoKey): string {
+    const parts = [key.label];
+
+    if (this.isTonic(key)) {
+      parts.push(this.t().circle.pianoKeyTonic);
+    }
+
+    if (this.isHighlighted(key)) {
+      parts.push(this.t().circle.pianoKeyInScale);
+    }
+
+    return parts.join(', ');
   }
 
   private buildWhiteKeys(): PianoKey[] {

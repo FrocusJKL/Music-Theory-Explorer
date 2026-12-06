@@ -54,8 +54,8 @@ module.exports = tseslint.config(
         { type: 'layout', pattern: 'src/app/layout/**/*' },
         { type: 'feature-circle', pattern: 'src/app/features/circle/**/*' },
         { type: 'feature-learning', pattern: 'src/app/features/learning/**/*' },
-        { type: 'app', pattern: 'src/app/*.ts' },
-        { type: 'app', pattern: 'src/main.ts' },
+        { type: 'app', pattern: 'src/app' },
+        { type: 'app', pattern: 'src' },
       ],
     },
     rules: {

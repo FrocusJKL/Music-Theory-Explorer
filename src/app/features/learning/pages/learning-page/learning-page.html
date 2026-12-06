@@ -22,10 +22,10 @@
 
       <div class="question">
         <span class="eyebrow">{{ t().learning.sampleLabel }}</span>
-        <h3>{{ prompt() }}</h3>
+        <h3 #questionHeading tabindex="-1">{{ prompt() }}</h3>
 
         @if (learning.exercise().type === 'find-key') {
-          <div class="scale-preview" [attr.aria-label]="t().circle.notes">
+          <div class="scale-preview" role="group" [attr.aria-label]="scaleAriaLabel()">
             @for (note of scaleNotes(); track $index; let index = $index) {
               <app-note-pill
                 [label]="note"
@@ -43,9 +43,8 @@
               class="option"
               [class.option--correct]="learning.isSolved() && option.correct"
               [class.option--incorrect]="isAttempted(option) && !option.correct"
-              [attr.aria-pressed]="learning.selectedOptionId() === option.id"
-              [disabled]="learning.isSolved() || (isAttempted(option) && !option.correct)"
-              (click)="learning.answer(option.id)"
+              [attr.aria-disabled]="isOptionDisabled(option)"
+              (click)="answer(option)"
             >
               <span class="option__letter" aria-hidden="true">{{ optionLetters[index] }}</span>
               <span class="option__label">{{ optionLabel(option) }}</span>
@@ -84,7 +83,14 @@
           </div>
 
           @if (learning.isSolved()) {
-            <button type="button" appButton variant="primary" size="md" (click)="learning.next()">
+            <button
+              #nextButton
+              type="button"
+              appButton
+              variant="primary"
+              size="md"
+              (click)="next()"
+            >
               {{ t().learning.nextQuestion }}
               <app-icon name="arrow-right" [size]="15" />
             </button>
@@ -124,7 +130,7 @@
         variant="secondary"
         size="md"
         class="restart-button"
-        (click)="learning.restart()"
+        (click)="restart()"
       >
         <app-icon name="rotate-ccw" [size]="14" />
         {{ t().learning.restart }}

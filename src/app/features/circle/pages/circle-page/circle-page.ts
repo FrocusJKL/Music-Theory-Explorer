@@ -124,6 +124,11 @@ export class CirclePage {
       `${this.t().circle.previewBadge}: ${this.tonic()} ${this.t().common.major}. ${this.t().circle.signature}: ${this.signatureLabel()}.`,
   );
 
+  protected readonly selectionAnnouncement = computed(
+    () =>
+      `${this.tonic()} ${this.t().common.major}, ${this.t().circle.signature}: ${this.signatureLabel()}.`,
+  );
+
   protected selectRelation(index: number): void {
     const relation = this.circle.selectedRelations()[index];
     if (relation) {

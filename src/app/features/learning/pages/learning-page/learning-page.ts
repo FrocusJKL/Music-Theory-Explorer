@@ -1,4 +1,13 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import {
+  afterNextRender,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  ElementRef,
+  inject,
+  Injector,
+  viewChild,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { ExerciseOption } from '../../../../core/music/learning/exercise-generator';
@@ -29,6 +38,9 @@ interface PracticeItem {
 export class LearningPage {
   private readonly i18n = inject(I18nService);
   private readonly nomenclature = inject(NomenclatureService);
+  private readonly injector = inject(Injector);
+  private readonly nextButton = viewChild<ElementRef<HTMLButtonElement>>('nextButton');
+  private readonly questionHeading = viewChild<ElementRef<HTMLHeadingElement>>('questionHeading');
 
   protected readonly learning = inject(LearningStore);
   protected readonly t = this.i18n.t;
@@ -62,6 +74,10 @@ export class LearningPage {
 
   protected readonly scaleNotes = computed(() =>
     this.nomenclature.names(buildMajorScale(this.learning.exercise().subject).notes),
+  );
+
+  protected readonly scaleAriaLabel = computed(
+    () => `${this.t().learning.scalePreviewAria}: ${this.scaleNotes().join(', ')}`,
   );
 
   protected readonly explanation = computed(() => {
@@ -109,8 +125,39 @@ export class LearningPage {
     return this.countLabel(option.count);
   }
 
+  protected answer(option: ExerciseOption): void {
+    if (this.isOptionDisabled(option)) {
+      return;
+    }
+
+    const wasSolved = this.learning.isSolved();
+    this.learning.answer(option.id);
+
+    if (!wasSolved && this.learning.isSolved()) {
+      this.focusAfterRender(() => this.nextButton()?.nativeElement);
+    }
+  }
+
+  protected next(): void {
+    this.learning.next();
+    this.focusAfterRender(() => this.questionHeading()?.nativeElement);
+  }
+
+  protected restart(): void {
+    this.learning.restart();
+    this.focusAfterRender(() => this.questionHeading()?.nativeElement);
+  }
+
+  protected isOptionDisabled(option: ExerciseOption): boolean {
+    return this.learning.isSolved() || this.isAttempted(option);
+  }
+
   protected isAttempted(option: ExerciseOption): boolean {
     return this.learning.attemptedOptionIds().includes(option.id);
+  }
+
+  private focusAfterRender(target: () => HTMLElement | undefined): void {
+    afterNextRender(() => target()?.focus(), { injector: this.injector });
   }
 
   private countLabel(count: number): string {

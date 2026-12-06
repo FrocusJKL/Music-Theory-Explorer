@@ -10,7 +10,7 @@ import { BrandMark } from '../brand-mark/brand-mark';
   template: `
     <footer class="site-footer">
       <div class="container site-footer__inner">
-        <a class="site-footer__brand" routerLink="/" [attr.aria-label]="t().app.name">
+        <a class="site-footer__brand" routerLink="/">
           <app-brand-mark [size]="24" />
           <span>{{ t().app.name }} {{ t().app.accent }}</span>
         </a>

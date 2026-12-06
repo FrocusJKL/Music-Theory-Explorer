@@ -41,7 +41,7 @@ export type BadgeTone = 'neutral' | 'accent' | 'info' | 'success';
     :host(.badge--info) {
       border-color: color-mix(in srgb, var(--color-primary) 30%, transparent);
       background: color-mix(in srgb, var(--color-primary) 9%, var(--color-surface));
-      color: var(--color-primary);
+      color: var(--color-primary-strong);
     }
 
     :host(.badge--success) {

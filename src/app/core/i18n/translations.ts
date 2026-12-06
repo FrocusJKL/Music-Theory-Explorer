@@ -3,8 +3,15 @@ import { UiLanguage } from '../models/ui-language';
 const es = {
   meta: {
     title: 'Circle of Fifths Explorer · Teoría musical interactiva',
+    exploreTitle: 'Círculo de quintas · Circle of Fifths Explorer',
+    learnTitle: 'Practicar teoría musical · Circle of Fifths Explorer',
     description:
       'Explora el círculo de quintas y comprende tonalidades, relaciones, armaduras, escalas y acordes con una experiencia visual e interactiva.',
+  },
+  pwa: {
+    updateAvailable: 'Hay una nueva versión disponible.',
+    reload: 'Actualizar',
+    unrecoverable: 'La aplicación se actualizó. Recarga para continuar.',
   },
   app: {
     name: 'Circle of Fifths',
@@ -71,6 +78,8 @@ const es = {
     piano: 'Piano',
     pianoHint: 'Las notas verdes pertenecen a la escala seleccionada.',
     pianoAria: 'Piano interactivo con las notas de la escala resaltadas',
+    pianoKeyTonic: 'tónica',
+    pianoKeyInScale: 'en la escala',
     scaleFormula: 'Fórmula',
     formulaValue: 'W-W-H-W-W-W-H',
     formulaLegend: 'W = tono · H = semitono',
@@ -86,6 +95,7 @@ const es = {
     previewBody:
       'Encuentra tonalidades, calcula relativas y dominantes, y comprueba cuántas alteraciones tiene cada armadura.',
     sampleLabel: 'Pregunta',
+    scalePreviewAria: 'Notas de la escala',
     round: 'Ronda',
     chooseAnswer: 'Elige una respuesta',
     optionsAria: 'Opciones de respuesta',
@@ -132,8 +142,15 @@ export type Translations = DeepString<typeof es>;
 const en: Translations = {
   meta: {
     title: 'Circle of Fifths Explorer · Interactive music theory',
+    exploreTitle: 'Circle of fifths · Circle of Fifths Explorer',
+    learnTitle: 'Practice music theory · Circle of Fifths Explorer',
     description:
       'Explore the circle of fifths and understand keys, relationships, key signatures, scales and chords through a visual, interactive experience.',
+  },
+  pwa: {
+    updateAvailable: 'A new version is available.',
+    reload: 'Update',
+    unrecoverable: 'The app was updated. Reload to continue.',
   },
   app: {
     name: 'Circle of Fifths',
@@ -200,6 +217,8 @@ const en: Translations = {
     piano: 'Piano',
     pianoHint: 'Green notes belong to the selected scale.',
     pianoAria: 'Interactive piano with highlighted scale notes',
+    pianoKeyTonic: 'tonic',
+    pianoKeyInScale: 'in the scale',
     scaleFormula: 'Formula',
     formulaValue: 'W-W-H-W-W-W-H',
     formulaLegend: 'W = whole tone · H = half tone',
@@ -215,6 +234,7 @@ const en: Translations = {
     previewBody:
       'Find keys, work out relative minors and dominants, and check how many accidentals each key signature has.',
     sampleLabel: 'Question',
+    scalePreviewAria: 'Scale notes',
     round: 'Round',
     chooseAnswer: 'Choose an answer',
     optionsAria: 'Answer options',

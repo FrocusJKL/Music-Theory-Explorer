@@ -23,7 +23,6 @@ export class I18nService {
       }
 
       this.document.documentElement.lang = language;
-      this.document.title = translations.meta.title;
       this.document
         .querySelector('meta[name="description"]')
         ?.setAttribute('content', translations.meta.description);

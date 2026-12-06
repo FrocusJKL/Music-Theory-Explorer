@@ -5,17 +5,17 @@ design system.
 
 ## Current milestone
 
-**Phase 6 — functional learning mode**
+**Phase 7 — delivery, accessibility and offline readiness**
 
 - Angular 20 standalone application with strict TypeScript.
-- Lazy routes for Explore and Learn.
+- Lazy routes for Explore and Learn with localized document titles.
 - Dark/light theme with persistence.
 - Spanish/English UI with persistence.
 - C ↔ Do musical nomenclature toggle with persistence.
-- PWA manifest and production service worker configuration.
+- Installable PWA with production service worker, maskable icons and an in-app update banner.
 - Silent `AudioEngine` port ready for a future Web Audio/MIDI adapter.
 - Custom accessible UI primitives, responsive layout and reduced-motion support.
-- ESLint, Prettier, Vitest and architecture-boundary rules.
+- ESLint, Prettier, Vitest, architecture-boundary rules and Angular performance budgets.
 - Pure music domain for pitch classes, correctly spelled major scales, key signatures, diatonic
   chords, key relationships, circle navigation and common progressions.
 - Invariant tests covering all twelve canonical circle keys and the F♯/D♭ enharmonic seam.
@@ -25,9 +25,12 @@ design system.
   dominant.
 - Retry-based feedback, 10/5 point scoring, streak, persisted best streak and first-try accuracy.
 - Pure, deterministic exercise generator covered by seeded unit tests.
-
-The interactive experience is complete end-to-end. Phase 7 focuses on accessibility auditing,
-end-to-end coverage, offline validation and delivery polish.
+- Playwright end-to-end suite covering both routes, preferences, keyboard flow, mobile layout and
+  PWA manifest integrity.
+- Automated axe-core audit (WCAG 2.1/2.2 A and AA) across both pages, both themes and the feedback
+  state.
+- Production offline test that verifies service-worker control and lazy-route navigation without a
+  network connection.
 
 ## Development
 
@@ -45,10 +48,27 @@ npm test
 npm run format:check
 ```
 
+End-to-end and PWA validation:
+
+```bash
+npm run e2e          # Playwright against the dev server
+npm run e2e:pwa      # build, preview and verify offline navigation
+npm run e2e:install  # install the Chromium browser once
+```
+
+`npm run preview` serves the production build on `http://localhost:4300`.
+
 ## Architecture
 
 See [docs/architecture.md](docs/architecture.md) for dependency rules, state ownership and
 extension points.
+
+## Quality and delivery
+
+- [Accessibility](docs/accessibility.md) documents the audit scope, contrast tokens, focus
+  management and keyboard model.
+- [Deployment](docs/deployment.md) covers production builds, hosting requirements, service-worker
+  behaviour and release verification.
 
 ## Roadmap
 
