@@ -123,4 +123,15 @@
       <p class="preview-caption">{{ t().circle.previewCaption }}</p>
     </section>
   </div>
+
+  <section class="piano-section">
+    <app-piano-keyboard
+      [highlightedPitchClasses]="circle.selectedScale().pitchClasses"
+      [tonicPitchClass]="circle.selectedKey().tonicPitchClass"
+      [eyebrow]="t().circle.piano"
+      [title]="tonic() + ' ' + t().common.major"
+      [hint]="t().circle.pianoHint"
+      [ariaLabel]="t().circle.pianoAria"
+    />
+  </section>
 </div>

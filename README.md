@@ -5,7 +5,7 @@ design system.
 
 ## Current milestone
 
-**Phase 2 — music domain**
+**Phase 5 — interactive piano**
 
 - Angular 20 standalone application with strict TypeScript.
 - Lazy routes for Explore and Learn.
@@ -19,6 +19,8 @@ design system.
 - Pure music domain for pitch classes, correctly spelled major scales, key signatures, diatonic
   chords, key relationships, circle navigation and common progressions.
 - Invariant tests covering all twelve canonical circle keys and the F♯/D♭ enharmonic seam.
+- Interactive circle with keyboard navigation, relation highlighting and dynamic detail panel.
+- Two-octave piano with automatic scale highlighting and tonic emphasis.
 
 The circle and learning screens are still preview-oriented. Interactive domain behaviour is wired
 into the UI in Phase 3.

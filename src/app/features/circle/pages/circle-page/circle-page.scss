@@ -9,6 +9,11 @@
   align-items: stretch;
 }
 
+.piano-section {
+  margin-top: 20px;
+  animation: rise 620ms var(--ease-out) 140ms both;
+}
+
 .circle-card,
 .detail-card {
   display: flex;

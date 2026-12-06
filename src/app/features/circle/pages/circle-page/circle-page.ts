@@ -10,6 +10,7 @@ import { ButtonDirective } from '../../../../shared/ui/button/button.directive';
 import { Icon } from '../../../../shared/ui/icon/icon';
 import { PageIntro } from '../../../../shared/ui/page-intro/page-intro';
 import { NotePill } from '../../../../shared/music/note-pill/note-pill';
+import { PianoKeyboard } from '../../../../shared/music/piano-keyboard/piano-keyboard';
 import { CirclePreview } from '../../components/circle-preview/circle-preview';
 import { CircleViewStore } from '../../state/circle-view.store';
 
@@ -23,7 +24,16 @@ interface RelationPreview {
 
 @Component({
   selector: 'app-circle-page',
-  imports: [RouterLink, Badge, ButtonDirective, Icon, PageIntro, NotePill, CirclePreview],
+  imports: [
+    RouterLink,
+    Badge,
+    ButtonDirective,
+    Icon,
+    PageIntro,
+    NotePill,
+    PianoKeyboard,
+    CirclePreview,
+  ],
   providers: [CircleViewStore],
   templateUrl: './circle-page.html',
   styleUrl: './circle-page.scss',
