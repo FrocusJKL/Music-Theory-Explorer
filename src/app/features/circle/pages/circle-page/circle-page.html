@@ -1,0 +1,89 @@
+<div class="container page">
+  <app-page-intro
+    [eyebrow]="t().circle.eyebrow"
+    [title]="t().circle.title"
+    [subtitle]="t().circle.subtitle"
+  >
+    <a appButton variant="secondary" size="md" routerLink="/learn">
+      {{ t().circle.practiceCta }}
+      <app-icon name="arrow-right" [size]="15" />
+    </a>
+  </app-page-intro>
+
+  <div class="explorer-grid">
+    <section class="panel circle-card">
+      <header class="section-heading">
+        <span class="eyebrow">{{ t().circle.tonic }}</span>
+        <app-badge tone="accent">{{ t().circle.previewBadge }}</app-badge>
+      </header>
+
+      <app-circle-preview
+        [tonic]="tonic()"
+        [mode]="t().common.major"
+        [signature]="signatureLabel()"
+        [badge]="t().circle.previewBadge"
+        [caption]="t().circle.previewCaption"
+        [ariaLabel]="previewAriaLabel()"
+      />
+
+      <p class="hint">
+        <app-icon name="sparkles" [size]="14" />
+        <span>{{ t().circle.hint }}</span>
+      </p>
+    </section>
+
+    <section class="panel detail-card">
+      <header class="detail-card__header">
+        <div>
+          <span class="eyebrow">{{ t().circle.tonic }}</span>
+          <h2>
+            {{ tonic() }}
+            <span>{{ t().common.major }}</span>
+          </h2>
+        </div>
+        <app-badge tone="info">{{ signatureShort }}</app-badge>
+      </header>
+
+      <div class="detail-section">
+        <h3>{{ t().circle.notes }}</h3>
+        <div class="note-row">
+          @for (note of notes(); track note; let index = $index) {
+            <app-note-pill
+              [label]="note"
+              [tone]="index === 0 ? 'tonic' : 'default'"
+              [degree]="(index + 1).toString()"
+            />
+          }
+        </div>
+      </div>
+
+      <div class="detail-section">
+        <h3>{{ t().circle.relations }}</h3>
+        <div class="relation-list">
+          @for (relation of relations(); track relation.role) {
+            <div class="relation" [class]="'relation relation--' + relation.tone">
+              <span class="relation__dot" aria-hidden="true"></span>
+              <span class="relation__role">{{ relation.role }}</span>
+              <span class="relation__key">{{ relation.key }}</span>
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat">
+          <span class="stat__label">{{ t().circle.signature }}</span>
+          <strong>{{ signatureLabel() }}</strong>
+          <span class="stat__meta">0♯ · 0♭</span>
+        </div>
+        <div class="stat">
+          <span class="stat__label">{{ t().circle.scaleFormula }}</span>
+          <span class="stat__formula">{{ t().circle.formulaValue }}</span>
+          <span class="stat__meta">{{ t().circle.formulaLegend }}</span>
+        </div>
+      </div>
+
+      <p class="preview-caption">{{ t().circle.previewCaption }}</p>
+    </section>
+  </div>
+</div>

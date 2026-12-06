@@ -1,0 +1,126 @@
+:host {
+  display: block;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--header-bg);
+  backdrop-filter: blur(18px) saturate(1.15);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2.2vw, 28px);
+  min-height: var(--header-height);
+}
+
+.brand {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 10px;
+  border-radius: var(--radius-sm);
+}
+
+.brand__text {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  color: var(--color-text);
+  font-size: 13.5px;
+  font-weight: 620;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+}
+
+.brand__accent {
+  color: var(--color-text-subtle);
+  font-weight: 500;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-inline: auto;
+  padding: 3px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+}
+
+.site-nav__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 13px;
+  border-radius: var(--radius-full);
+  color: var(--color-text-muted);
+  font-size: 12.5px;
+  font-weight: 550;
+  letter-spacing: -0.005em;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.site-nav__link:hover {
+  color: var(--color-text);
+  background: color-mix(in srgb, var(--color-surface-hover) 72%, transparent);
+}
+
+.site-nav__link.is-active {
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 14%);
+}
+
+.header-controls {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+@media (max-width: 880px) {
+  .site-header__inner {
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    padding-block: 10px 8px;
+  }
+
+  .brand {
+    margin-right: auto;
+  }
+
+  .header-controls {
+    order: 2;
+  }
+
+  .site-nav {
+    order: 3;
+    width: 100%;
+    margin: 0;
+    padding: 2px 0 0;
+    border-top: 1px solid var(--color-border);
+    border-radius: 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .brand__text {
+    font-size: 13px;
+  }
+
+  .brand__accent {
+    display: none;
+  }
+
+  .header-controls {
+    gap: 6px;
+  }
+}

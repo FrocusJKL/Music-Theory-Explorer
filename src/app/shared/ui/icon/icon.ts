@@ -1,0 +1,73 @@
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+
+export type IconName =
+  'sun' | 'moon' | 'arrow-right' | 'sparkles' | 'piano' | 'check' | 'book-open' | 'target';
+
+@Component({
+  selector: 'app-icon',
+  template: `
+    <svg
+      [attr.width]="size()"
+      [attr.height]="size()"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.75"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      @switch (name()) {
+        @case ('sun') {
+          <circle cx="12" cy="12" r="4" />
+          <path
+            d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+          />
+        }
+        @case ('moon') {
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+        }
+        @case ('arrow-right') {
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        }
+        @case ('sparkles') {
+          <path d="m12 3 1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6L12 3Z" />
+          <path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z" />
+        }
+        @case ('piano') {
+          <rect x="3" y="4" width="18" height="16" rx="2" />
+          <path d="M8 4v16M12 4v16M16 4v16M8 4v8M12 4v8M16 4v8" />
+        }
+        @case ('check') {
+          <path d="m5 12 4 4L19 6" />
+        }
+        @case ('book-open') {
+          <path
+            d="M12 6.5C10.5 5 8 4 4 4v15c4 0 6.5 1 8 2.5 1.5-1.5 4-2.5 8-2.5V4c-4 0-6.5 1-8 2.5Z"
+          />
+          <path d="M12 6.5v15" />
+        }
+        @case ('target') {
+          <circle cx="12" cy="12" r="8" />
+          <circle cx="12" cy="12" r="3" />
+        }
+      }
+    </svg>
+  `,
+  styles: `
+    :host {
+      display: inline-flex;
+      line-height: 0;
+    }
+
+    svg {
+      display: block;
+    }
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class Icon {
+  readonly name = input.required<IconName>();
+  readonly size = input(18);
+}

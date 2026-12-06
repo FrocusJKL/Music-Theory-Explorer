@@ -1,0 +1,76 @@
+<div class="container page">
+  <app-page-intro
+    [eyebrow]="t().learning.eyebrow"
+    [title]="t().learning.title"
+    [subtitle]="t().learning.subtitle"
+  >
+    <a appButton variant="ghost" size="md" routerLink="/">
+      <app-icon name="arrow-right" [size]="15" class="back-icon" />
+      {{ t().learning.back }}
+    </a>
+  </app-page-intro>
+
+  <div class="learning-grid">
+    <section class="panel quiz-card">
+      <header class="quiz-card__header">
+        <div>
+          <div class="quiz-card__title-row">
+            <h2>{{ t().learning.previewTitle }}</h2>
+            <app-badge tone="accent">{{ t().learning.previewBadge }}</app-badge>
+          </div>
+          <p>{{ t().learning.previewBody }}</p>
+        </div>
+      </header>
+
+      <div class="question">
+        <span class="eyebrow">{{ t().learning.sampleLabel }}</span>
+        <h3>{{ question() }}</h3>
+
+        <div class="options" role="list">
+          @for (option of options(); track option.label; let index = $index) {
+            <div
+              class="option"
+              [class.option--correct]="option.correct"
+              role="listitem"
+              [attr.aria-label]="option.label"
+            >
+              <span class="option__letter" aria-hidden="true">{{ optionLetters[index] }}</span>
+              <span class="option__label">{{ option.label }}</span>
+              @if (option.correct) {
+                <span class="option__check">
+                  <app-icon name="check" [size]="14" />
+                  <span class="sr-only">{{ t().learning.sampleCorrect }}</span>
+                </span>
+              }
+            </div>
+          }
+        </div>
+
+        <p class="explanation">
+          <app-icon name="sparkles" [size]="14" />
+          <span>{{ t().learning.explanation }}</span>
+        </p>
+      </div>
+    </section>
+
+    <aside class="panel practice-card">
+      <div class="practice-card__heading">
+        <span class="eyebrow">{{ t().learning.previewBadge }}</span>
+        <h2>{{ t().learning.practiceTitle }}</h2>
+      </div>
+
+      <ul class="practice-list">
+        @for (item of practiceItems(); track item.label) {
+          <li>
+            <span class="practice-list__icon">
+              <app-icon [name]="item.icon" [size]="15" />
+            </span>
+            <span>{{ item.label }}</span>
+          </li>
+        }
+      </ul>
+
+      <p class="practice-card__footer">{{ t().learning.previewBody }}</p>
+    </aside>
+  </div>
+</div>

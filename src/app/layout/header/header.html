@@ -1,0 +1,59 @@
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" routerLink="/" [attr.aria-label]="t().app.name + ' ' + t().app.accent">
+      <app-brand-mark [size]="30" />
+      <span class="brand__text">
+        <span class="brand__name">{{ t().app.name }}</span>
+        <span class="brand__accent">{{ t().app.accent }}</span>
+      </span>
+    </a>
+
+    <nav class="site-nav" [attr.aria-label]="t().nav.ariaLabel">
+      <a
+        class="site-nav__link"
+        routerLink="/"
+        routerLinkActive="is-active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        ariaCurrentWhenActive="page"
+      >
+        {{ t().nav.explore }}
+      </a>
+      <a
+        class="site-nav__link"
+        routerLink="/learn"
+        routerLinkActive="is-active"
+        ariaCurrentWhenActive="page"
+      >
+        {{ t().nav.learn }}
+      </a>
+    </nav>
+
+    <div class="header-controls">
+      <app-segmented-control
+        [options]="languageOptions()"
+        [value]="preferences.language()"
+        [ariaLabel]="t().header.language"
+        (valueChange)="onLanguageChange($event)"
+      />
+
+      <app-segmented-control
+        [options]="nomenclatureOptions()"
+        [value]="preferences.nomenclature()"
+        [ariaLabel]="t().header.nomenclature"
+        (valueChange)="onNomenclatureChange($event)"
+      />
+
+      <button
+        type="button"
+        appButton
+        variant="icon"
+        size="sm"
+        [attr.aria-label]="themeActionLabel()"
+        [attr.title]="themeActionLabel()"
+        (click)="toggleTheme()"
+      >
+        <app-icon [name]="preferences.theme() === 'dark' ? 'sun' : 'moon'" [size]="16" />
+      </button>
+    </div>
+  </div>
+</header>
